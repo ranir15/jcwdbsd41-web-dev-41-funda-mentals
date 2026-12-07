@@ -1,0 +1,21 @@
+<script>
+    const firstDigit = Number(prompt("Type your first digit."));
+    const operator = prompt("Type an operator (+, -, /, *).");
+    const secondDigit = Number(prompt("Type your second digit."));
+
+
+let results = 0;
+    if (operator==="+"){
+        results = (firstDigit + secondDigit);
+    }else if (operator==="-"){
+        results = (firstDigit - secondDigit);
+    }else if (operator==="/"){
+        results = (firstDigit / secondDigit);
+    }else{
+        results = (firstDigit * secondDigit);
+    }
+
+
+alert(`Your equation is ${firstDigit} ${operator} ${secondDigit} = ${results}!`);
+
+</script>
