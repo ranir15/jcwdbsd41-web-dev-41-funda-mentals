@@ -1,6 +1,34 @@
-const arr = [12,5,23,18,4,45,32];
+/*
+const studentData1 = {
+    name: "Clive",
+    email: "clive@gmail.com",
+    age: 15/10/2001,
+    score: 100,
+};
 
-const arrSmallest = Math.min(...arr);
-const arrBiggest = Math.max(...arr);
+const studentData2 = {
+    name: "Jill",
+    email: "jill@gmail.com",
+    age: 27/10/2004,
+    score: 80,
+};
 
-console.log(`Smallest is ${arrSmallest} while biggest is ${arrBiggest}.`);
+const studentData3 = {
+    name: "Cid",
+    email: "cid@gmail.com",
+    age: 10/1/2008,
+    score: 30,
+};
+*/
+
+class studentData {
+    name = "";
+    email = "";
+    age = new Date("");
+    score = 0;
+
+    constructor(score, age){
+        this.score = score;
+        this.age = age;
+    }
+}
