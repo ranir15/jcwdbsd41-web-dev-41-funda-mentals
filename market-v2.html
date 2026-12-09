@@ -1,0 +1,53 @@
+<script>
+    // DATA
+    class Product {
+        constructor(name,price,stock){
+            this.name = name;
+            this.price = price;
+            this.stock = stock;
+        }
+    }
+
+    const products = [
+        new Product("Indomie Goreng", 3100, 1000),
+        new Product("Pepsoden", 19000, 100),
+        new Product("Fruit Tea", 6000, 300),
+    ];
+
+    // FIRST POP UP
+    let printProduct = "";
+    products.forEach((value, idx) => {
+        printProduct += `${idx+1}. ${value?.name}: Rp.${value?.price} (${value?.stock} stock) \n`;
+    });
+
+    // WHILE (check first before input) / DO WHILE (input first before check)
+    // ANSW: DO WHILE
+    do {
+        var selectedProduct = prompt(
+            `${printProduct} \n Select product number to buy:`,
+        );
+        if (selectedProduct < 1 || selectedProduct > products.length){
+            alert("Product not found.");
+        }
+    } while (selectedProduct < 1 || selectedProduct > products.length);
+
+
+    // SECOND POP UP
+    let choosenProduct = products[selectedProduct-1] // user inputs number based on list number that we had indx+1; this brings it back
+
+    do{
+        var quantity = prompt("Input quantity:");
+
+        if (quantity > choosenProduct.stock) alert("Insufficient product stock.")
+        /* ^used to show the user that their input has failed/loop + the alert message above
+        it's fine if this isn't here, mostly for user exp */
+        } while (quantity > choosenProduct.stock);
+/* DO -> prompt (input first) -> if input sesuai dgn kondisi (quantity > stock) then it'll WHILE loop/show the if message
+if not sesuai -> goes to next page/closes pop up */
+
+
+let totalPrice = quantity*choosenProduct.price;
+
+alert(`${choosenProduct?.name}: ${quantity} x ${choosenProduct.price} = Rp.${totalPrice.toLocaleString("id-ID")}`);
+
+</script>
